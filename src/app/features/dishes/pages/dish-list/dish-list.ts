@@ -12,6 +12,7 @@ import { MatFormField } from '@angular/material/select';
 import { MatLabel } from '@angular/material/select';
 import { FormBuilder, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { BehaviorSubject, switchMap } from 'rxjs';
+import { AuthCustomService } from '../../../../core/auth/auth-custom.service';
 
 @Component({
   selector: 'app-dish-list',
@@ -25,6 +26,7 @@ import { BehaviorSubject, switchMap } from 'rxjs';
 export class DishList {
   private dishService = inject(DishService);
   private formBuilder = inject(FormBuilder);
+  readonly auth = inject(AuthCustomService);
 
   filterForm = this.formBuilder.nonNullable.group({
     search: ['', [Validators.minLength(1), Validators.maxLength(50)]],

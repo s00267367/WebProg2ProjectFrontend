@@ -1,10 +1,12 @@
 <div id="container">
   <div class="topMenu">
     <h1>Dish Inventory</h1>
+    @if(auth.isAuthenticated()) {
     <a matButton="filled"  [routerLink]="['/dishes/new']">
         <mat-icon>add</mat-icon>
         Add New
     </a>
+    }
   </div>
   
   <div>
