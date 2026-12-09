@@ -37,8 +37,8 @@ private readonly apiUrl = `${environment.apiUri}/auth`
   readonly currentUser = this._currentUser.asReadonly();
   readonly isAuthenticated = computed(() => this._token() !== null);
 
-   private refreshTimer?: ReturnType<typeof setTimeout>;
-   private refreshInProgress$?: Observable<string>;
+  private refreshTimer?: ReturnType<typeof setTimeout>;
+  private refreshInProgress$?: Observable<string>;
 
   get token(): string | null {
     return this._token();

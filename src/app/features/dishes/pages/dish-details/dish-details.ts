@@ -1,4 +1,4 @@
-import { Component, inject, input, signal } from '@angular/core';
+import { Component, computed, inject, input, signal } from '@angular/core';
 import { IDish } from '../../models/dish.model';
 import { DishService } from '../../services/dish-service';
 import { switchMap } from 'rxjs';
@@ -7,6 +7,7 @@ import { LoadState, withLoadState } from '../../../../shared/load-state';
 import { RouterLink, Router } from '@angular/router';
 import { MatButton } from '@angular/material/button';
 import { MatCard, MatCardActions, MatCardTitle, MatCardSubtitle, MatCardHeader, MatCardContent } from '@angular/material/card';
+import { AuthCustomService } from '../../../../core/auth/auth-custom.service';
 @Component({
   selector: 'app-dish-details',
   imports: [
@@ -22,12 +23,23 @@ import { MatCard, MatCardActions, MatCardTitle, MatCardSubtitle, MatCardHeader, 
 export class DishDetails {
   private dishService = inject(DishService);
   private readonly router = inject(Router);
+  private auth = inject(AuthCustomService);
 
   readonly id = input.required<string>();
   readonly deleting = signal(false);
   readonly deleteError = signal<string | null>(null);
 
   readonly initial: LoadState<IDish> = { status: 'loading' };
+
+  canEdit = computed(() => {
+    const currentState = this.state();
+    const userId = this.auth.currentUser()?._id;
+    if (currentState.status !== 'loaded' || !userId) {
+      return false;
+    }
+
+    return currentState.data.ownerId?._id === userId;
+  });
 
   state = toSignal(
     toObservable(this.id).pipe(

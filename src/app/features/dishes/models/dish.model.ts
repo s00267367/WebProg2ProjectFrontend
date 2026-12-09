@@ -13,7 +13,13 @@ interface IAvailability {
   special: boolean;
 }
 
+export interface IDishOwner {
+  _id: string;
+  name: string;
+}
+
 export interface IDish {
+  ownerId?: IDishOwner;
   _id: string,
   name: string;
   price: number;
