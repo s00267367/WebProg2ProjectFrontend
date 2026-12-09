@@ -4,18 +4,19 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { withLoadState } from '../../../../shared/load-state';
 import { DishCard } from '../dish-card/dish-card';
 import { RouterLink } from '@angular/router';
+import { MatInput } from '@angular/material/input';
 import { MatButton, MatFabButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
 import { MatSelect, MatOption } from '@angular/material/select';
 import { MatFormField } from '@angular/material/select';
 import { MatLabel } from '@angular/material/select';
-import { FormBuilder, FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { FormBuilder, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { BehaviorSubject, switchMap } from 'rxjs';
 
 @Component({
   selector: 'app-dish-list',
-  imports: [DishCard, RouterLink, MatButton, MatFabButton, MatIcon, MatSelect, 
-    MatFormField, MatLabel, MatOption, FormsModule, 
+  imports: [DishCard, RouterLink, MatButton, MatIcon, MatSelect, 
+    MatFormField, MatLabel, MatOption, FormsModule, MatInput,
     ReactiveFormsModule,  MatSelect, 
     MatOption,],
   templateUrl: './dish-list.html',
@@ -26,15 +27,16 @@ export class DishList {
   private formBuilder = inject(FormBuilder);
 
   filterForm = this.formBuilder.nonNullable.group({
+    search: ['', [Validators.minLength(1), Validators.maxLength(50)]],
     menu: [''],
     special: [''],
   });
 
-  private filter$ = new BehaviorSubject<{ menu?: string; special?: string }>({});
+  private filter$ = new BehaviorSubject<{ search?: string; menu?: string; special?: string }>({});
 
   state = toSignal(
     this.filter$.pipe(
-      switchMap(({ menu, special }) => withLoadState(this.dishService.getDishes(menu, special)))
+      switchMap(({ search, menu, special }) => withLoadState(this.dishService.getDishes( search, menu, special)))
     ),
     { requireSync: true }
   );
@@ -42,9 +44,10 @@ export class DishList {
   onSubmit(): void {
     if (this.filterForm.invalid) return;
 
-    const { menu, special } = this.filterForm.getRawValue();
+    const { search, menu, special } = this.filterForm.getRawValue();
       
     this.filter$.next({
+      search: search || undefined,
       menu: menu || undefined,
       special: special || undefined,
     });

@@ -10,10 +10,13 @@ export class DishService {
     private http = inject(HttpClient);
     private apiUrl = 'http://localhost:3000/api/v1/dishes'; 
 
-    getDishes(menuFilter?: string, specialFilter?: string): Observable<IDish[]> {
+    getDishes(searchFilter?: string, menuFilter?: string, specialFilter?: string): Observable<IDish[]> {
         let params = new HttpParams();
 
         //uses httpParams object to add params for query
+        if(searchFilter){
+            params = params.set('search', searchFilter);
+        }
         if(menuFilter){
             params = params.set('menu', menuFilter);
         }
