@@ -2,6 +2,7 @@
   <span>{{ auth.currentUser()?.email }}</span>
   <button mat-button (click)="auth.logout()">Logout</button>
 } @else {
+  <a mat-button routerLink="/register">Register</a>
   <a mat-button routerLink="/login">Login</a>
 }
 <span>{{ auth.currentUser()?.name }}</span>

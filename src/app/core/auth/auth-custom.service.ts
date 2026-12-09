@@ -25,6 +25,7 @@ interface TokenPayload {
 export class AuthCustomService {
 
 private readonly apiUrl = `${environment.apiUri}/auth`
+
   private http = inject(HttpClient);
   private router = inject(Router);
 
@@ -44,6 +45,8 @@ private readonly apiUrl = `${environment.apiUri}/auth`
   }
 
   addUser(user: RegisterUserDto): Observable<User> {
+    console.log('url', `${this.apiUrl}`);
+    console.log('Registering user:', user);
     return this.http.post<User>(`${this.apiUrl}/register`, user);
   }
 

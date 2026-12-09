@@ -18,16 +18,51 @@
     padding: 2rem;
 }
 
-.topMenu{
-    display: flex;
-    flex-direction: row;
-    justify-content: center;
-    align-items: center;
+.topMenu {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
 }
-.topMenu > *{
-    padding: 0 1rem;
-}
+
 .topMenu button {
-    align-self: center;
-    margin-top: -1.25rem;
+  align-self: center;
+  margin-top: -1.25rem;
+}
+
+.buttonGroup {
+  display: flex;
+  flex-direction: row;
+  gap: 1rem;
+  justify-content: center;
+  align-items: center;
+}
+
+@media (max-width: 600px) {
+  #container {
+    padding: 1rem;
+  }
+
+  form.topMenu {
+    margin-top: 1rem;
+    flex-direction: column;
+    align-items: stretch;
+
+    mat-form-field,
+    button {
+      width: 100%;
+      margin-top: 0;
+    }
+  }
+
+  .buttonGroup {
+    flex-direction: column;
+    align-items: stretch;
+
+    button {
+      width: 100%;
+    }
+  }
 }

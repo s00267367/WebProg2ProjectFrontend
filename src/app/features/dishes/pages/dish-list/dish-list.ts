@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { DishService } from '../../services/dish-service';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { withLoadState } from '../../../../shared/load-state';
@@ -9,8 +9,9 @@ import { MatIcon } from '@angular/material/icon';
 import { MatSelect, MatOption } from '@angular/material/select';
 import { MatFormField } from '@angular/material/select';
 import { MatLabel } from '@angular/material/select';
-import { FormBuilder, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
-import { notBlank } from '../../../../shared/validators/not-blank.validator';
+import { FormBuilder, FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { BehaviorSubject, switchMap } from 'rxjs';
+
 @Component({
   selector: 'app-dish-list',
   imports: [DishCard, RouterLink, MatButton, MatFabButton, MatIcon, MatSelect, 
@@ -22,22 +23,30 @@ import { notBlank } from '../../../../shared/validators/not-blank.validator';
 })
 export class DishList {
   private dishService = inject(DishService);
-  
-  state = toSignal(withLoadState(this.dishService.getDishes()), { requireSync: true });
-
   private formBuilder = inject(FormBuilder);
-    filterForm = this.formBuilder.nonNullable.group({
-      menu: ['', [Validators.required, notBlank, Validators.minLength(2), Validators.maxLength(30)]],
-      special: this.formBuilder.nonNullable.control<string>('', [Validators.required, Validators.min(1)]),
-    });
+
+  filterForm = this.formBuilder.nonNullable.group({
+    menu: [''],
+    special: [''],
+  });
+
+  private filter$ = new BehaviorSubject<{ menu?: string; special?: string }>({});
+
+  state = toSignal(
+    this.filter$.pipe(
+      switchMap(({ menu, special }) => withLoadState(this.dishService.getDishes(menu, special)))
+    ),
+    { requireSync: true }
+  );
 
   onSubmit(): void {
-    //Could not get to work in a way i understand
-    /*
-    const menu = this.filterForm.controls.menu.getRawValue();
-    const special = this.filterForm.controls.special.getRawValue();
+    if (this.filterForm.invalid) return;
 
-    this.state = toSignal(withLoadState(this.dishService.getDishes(menu, special)), { requireSync: true });
-    */
+    const { menu, special } = this.filterForm.getRawValue();
+      
+    this.filter$.next({
+      menu: menu || undefined,
+      special: special || undefined,
+    });
   }
 }
