@@ -13,11 +13,13 @@ import { MatLabel } from '@angular/material/select';
 import { FormBuilder, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { BehaviorSubject, switchMap } from 'rxjs';
 import { AuthCustomService } from '../../../../core/auth/auth-custom.service';
+import { MENU_OPTIONS } from '../../models/dish.model';
+import { TitleCasePipe } from '@angular/common';
 
 @Component({
   selector: 'app-dish-list',
   imports: [DishCard, RouterLink, MatButton, MatIcon, MatSelect, 
-    MatFormField, MatLabel, MatOption, FormsModule, MatInput,
+    MatFormField, MatLabel, MatOption, FormsModule, MatInput, TitleCasePipe,
     ReactiveFormsModule,  MatSelect, 
     MatOption,],
   templateUrl: './dish-list.html',
@@ -27,6 +29,7 @@ export class DishList {
   private dishService = inject(DishService);
   private formBuilder = inject(FormBuilder);
   readonly auth = inject(AuthCustomService);
+  readonly menuOptions = MENU_OPTIONS;
 
   filterForm = this.formBuilder.nonNullable.group({
     search: ['', [Validators.minLength(1), Validators.maxLength(50)]],
@@ -51,7 +54,7 @@ export class DishList {
     this.filter$.next({
       search: search || undefined,
       menu: menu || undefined,
-      special: special || undefined,
+      special: special === '' ? undefined : String(special)
     });
   }
 }

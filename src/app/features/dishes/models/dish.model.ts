@@ -43,3 +43,5 @@ export interface UpdateDishDto {
   ingredients: IIngredient[];
   allergens: IAllergen[];
 }
+
+export const MENU_OPTIONS = ['breakfast', 'lunch', 'dinner', 'dessert'] as const;

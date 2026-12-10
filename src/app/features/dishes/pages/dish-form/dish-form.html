@@ -40,10 +40,9 @@
       <mat-form-field appearance="outline">
         <mat-label>Menu</mat-label>
         <mat-select formControlName="menu">
-          <mat-option value="breakfast">Breakfast</mat-option>
-          <mat-option value="lunch">Lunch</mat-option>
-          <mat-option value="dinner">Dinner</mat-option>
-          <mat-option value="dessert">Dessert</mat-option>
+          @for (menu of menuOptions; track menu) {
+            <mat-option [value]="menu">{{ menu | titlecase }}</mat-option>
+          }
         </mat-select>
       </mat-form-field>
 

@@ -1,6 +1,6 @@
 import { Component, inject, input, signal, OnInit } from '@angular/core';
 import { FormBuilder, FormsModule, ReactiveFormsModule, FormArray, FormGroup, FormControl, Validators } from '@angular/forms';
-import { CreateDishDto, IIngredient, IAllergen } from '../../models/dish.model';
+import { CreateDishDto, IIngredient, IAllergen, MENU_OPTIONS } from '../../models/dish.model';
 import { DishService } from '../../services/dish-service';
 import { notBlank } from '../../../../shared/validators/not-blank.validator';
 import { Router, RouterLink } from '@angular/router';
@@ -13,7 +13,7 @@ import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { MatSelect, MatSelectModule, MatOption } from '@angular/material/select';
 import { MatRadioButton, MatRadioModule, MatRadioGroup } from '@angular/material/radio';
 import { AuthCustomService } from '../../../../core/auth/auth-custom.service';
-
+import { TitleCasePipe } from '@angular/common';
 
 // FormGroup representing one ingredient
 type IngredientForm = FormGroup<{
@@ -34,7 +34,7 @@ type AllergenForm = FormGroup<{
     MatButtonModule, MatFormFieldModule, MatInputModule,
     MatCardModule, MatProgressBarModule, MatSelect, MatSelectModule, 
     MatOption, MatRadioButton, MatRadioGroup, MatSelectModule,
-    MatRadioModule
+    MatRadioModule, TitleCasePipe
   ],
   templateUrl: './dish-form.html',
   styleUrl: './dish-form.scss',
@@ -43,7 +43,8 @@ export class DishForm {
   saving = signal(false);
   saveError = signal<string | null>(null);
   readonly id = input<string>();  // note this is optional by default
-  
+  readonly menuOptions = MENU_OPTIONS;
+
   private auth = inject(AuthCustomService);
   private snackBar = inject(MatSnackBar);
   private dishService = inject(DishService);
