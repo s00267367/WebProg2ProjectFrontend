@@ -1,0 +1,64 @@
+.navbar {
+  position: sticky;
+  top: 0;
+  gap: 0.5rem;
+  z-index: 1000;
+}
+
+.brand {
+  font-size: 1.15rem;
+  font-weight: bold;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.active-link {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.spacer {
+  flex: 1 1 auto;
+}
+
+.user-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.menu-header {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.12);
+  pointer-events: none;
+
+  .menu-name {
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+
+  .menu-email {
+    font-size: 0.8rem;
+    opacity: 0.7;
+  }
+}
+
+.page-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem;
+}
+
+@media (max-width: 520px) {
+  .user-name {
+    display: none;
+  }
+
+  .brand {
+    font-size: 1rem;
+    padding: 0.5rem;
+  }
+}

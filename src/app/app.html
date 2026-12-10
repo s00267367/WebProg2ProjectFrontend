@@ -1,10 +1,39 @@
-@if (auth.isAuthenticated()) {
-  <span>{{ auth.currentUser()?.email }}</span>
-  <button mat-button (click)="auth.logout()">Logout</button>
-} @else {
-  <a mat-button routerLink="/register">Register</a>
-  <a mat-button routerLink="/login">Login</a>
-}
-<span>{{ auth.currentUser()?.name }}</span>
+<mat-toolbar color="primary" class="navbar">
+  <a mat-button routerLink="/dishes" class="brand">Dishes</a>
 
-<router-outlet />
+  <nav class="nav-links">
+    @if (auth.isAuthenticated()) {
+      <a mat-button routerLink="/dishes/new" routerLinkActive="active-link">
+        Add Dish
+      </a>
+    }
+  </nav>
+
+  <span class="spacer"></span>
+
+  @if (auth.isAuthenticated()) {
+    <button mat-button [matMenuTriggerFor]="userMenu" class="user-trigger">
+      <mat-icon>account_circle</mat-icon>
+      <span class="user-name">{{ auth.currentUser()?.name }}</span>
+      <mat-icon>arrow_drop_down</mat-icon>
+    </button>
+
+    <mat-menu #userMenu="matMenu" xPosition="before">
+      <div class="menu-header" disabled>
+        <div class="menu-name">{{ auth.currentUser()?.name }}</div>
+        <div class="menu-email">{{ auth.currentUser()?.email }}</div>
+      </div>
+      <button mat-menu-item (click)="auth.logout()">
+        <mat-icon>logout</mat-icon>
+        <span>Logout</span>
+      </button>
+    </mat-menu>
+  } @else {
+    <a mat-button routerLink="/login" routerLinkActive="active-link">Login</a>
+    <a mat-flat-button routerLink="/register">Register</a>
+  }
+</mat-toolbar>
+
+<main class="page-container">
+  <router-outlet />
+</main>
