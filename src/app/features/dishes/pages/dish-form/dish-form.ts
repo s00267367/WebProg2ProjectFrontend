@@ -12,6 +12,7 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { MatSelect, MatSelectModule, MatOption } from '@angular/material/select';
 import { MatRadioButton, MatRadioModule, MatRadioGroup } from '@angular/material/radio';
+import { AuthCustomService } from '../../../../core/auth/auth-custom.service';
 
 
 // FormGroup representing one ingredient
@@ -43,6 +44,7 @@ export class DishForm {
   saveError = signal<string | null>(null);
   readonly id = input<string>();  // note this is optional by default
   
+  private auth = inject(AuthCustomService);
   private snackBar = inject(MatSnackBar);
   private dishService = inject(DishService);
   private router = inject(Router);
@@ -93,8 +95,18 @@ export class DishForm {
     const id = this.id();
     if (!id) return; // adding a new dish, nothing to load
 
+    
+
     this.dishService.getDishById(id).subscribe({
       next: (dish) =>{
+        if (dish.ownerId?._id !== this.auth.currentUser()?._id) {
+          this.snackBar.open('You can only edit dishes you created.', 'Dismiss', {
+            duration: 4000,
+          });
+          this.router.navigate(['/dishes']);
+          return;
+        }
+
         this.dishForm.patchValue({ 
           name: dish.name, 
           price: dish.price, availability: 
