@@ -53,17 +53,22 @@ export class DishForm {
   private formBuilder = inject(FormBuilder);
   dishForm = this.formBuilder.nonNullable.group({
     name: ['', [Validators.required, notBlank, Validators.minLength(2), Validators.maxLength(30)]],
-    price: this.formBuilder.nonNullable.control<number>(0, [Validators.required, Validators.min(1)]),
+    price: this.formBuilder.nonNullable.control<number>(0, [Validators.required, Validators.min(0)]),
     availability: this.formBuilder.nonNullable.group({
       menu:  ['', [Validators.required, notBlank]],
       special: [false]
     }),
-    ingredients: this.formBuilder.array<IngredientForm>([]),
+    ingredients: this.formBuilder.array<IngredientForm>([], [Validators.minLength(1)]),
     allergens: this.formBuilder.array<AllergenForm>([])
   });
 
 
   onSubmit(): void {
+    if (this.dishForm.invalid) {
+      this.dishForm.markAllAsTouched();
+      return;
+    }
+
     this.dishForm.disable();
     const { name, price, availability, ingredients, allergens } = this.dishForm.getRawValue();
     const newDish: CreateDishDto = { name, price, availability, ingredients, allergens };
@@ -181,7 +186,7 @@ export class DishForm {
 
   addAllergenIngredient(index: number): void {
     this.getAllergenIngredients(index).push(
-      this.formBuilder.nonNullable.control('')
+      this.formBuilder.nonNullable.control('', [Validators.required, notBlank, Validators.minLength(2)])
     );
   }
 

@@ -8,10 +8,10 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { AuthCustomService } from '../../../../core/auth/auth-custom.service';
 import { LoginUserDto } from '../../../../core/models/user';
-
+import { MatCardModule } from '@angular/material/card';
 @Component({
   selector: 'app-login',
-  imports: [ReactiveFormsModule, MatFormFieldModule, MatInputModule, MatButtonModule],
+  imports: [ReactiveFormsModule, MatFormFieldModule, MatInputModule, MatButtonModule, MatCardModule],
   templateUrl: './login.html',
   styleUrl: './login.scss'
 })

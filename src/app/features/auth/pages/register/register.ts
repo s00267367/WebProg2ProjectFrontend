@@ -6,14 +6,18 @@ import { RegisterUserDto } from '../../../../core/models/user';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatButtonModule } from '@angular/material/button';
+import { notBlank } from '../../../../shared/validators/not-blank.validator';
+import { MatCardModule } from '@angular/material/card';
 
 @Component({
   selector: 'app-register',
-  imports: [ReactiveFormsModule,
-     MatFormFieldModule, 
-     MatInputModule,
+  imports: [
+    ReactiveFormsModule,
+    MatFormFieldModule, 
+    MatInputModule,
     MatButtonModule,
-  RouterLink],
+    MatCardModule,
+    RouterLink],
   templateUrl: './register.html',
   styleUrl: './register.scss',
 })
@@ -29,9 +33,9 @@ export class Register {
 
   registerForm = this.formBuilder.nonNullable.group(
     {
-      name: ['', Validators.required, Validators.minLength(1)],
+      name: ['', [Validators.required, notBlank, Validators.minLength(1)]],
       email: ['', [Validators.required, Validators.email]],
-      password: ['', [Validators.required, Validators.minLength(6)]], // match the rule in your backend's Zod schema
+      password: ['', [Validators.required, notBlank, Validators.minLength(6), Validators.maxLength(64)]],
     },
 
   );
