@@ -1,174 +1,176 @@
 <form [formGroup]="dishForm" (ngSubmit)="onSubmit()" class="dish-form">
-  <h2>Dish Details Form</h2>
+  <header class="form-header">
+    <h2>Dish Details Form</h2>
+    <p class="subtitle">Fill in the dish information, ingredients, and allergen details.</p>
+  </header>
 
   @if (saving()) {
     <mat-progress-bar mode="indeterminate"></mat-progress-bar>
   }
+  <section class="form-section">
+    <h3>Basic Details</h3>
 
-  <!-- Name Field -->
-  <mat-form-field >
-    <mat-label>Name</mat-label>
-    <input matInput formControlName="name" placeholder="e.g. Soup" />
-    @if (dishForm.controls.name.hasError('required')) { 
-      <mat-error>Name is required</mat-error>
-    } @else if (dishForm.controls.name.hasError('minlength')) {
-      <mat-error>Name must be at least 2 characters</mat-error>
-    } @else if (dishForm.controls.name.hasError('maxlength')) {
-      <mat-error>Name must be 30 characters or fewer</mat-error>
-    } @else if (dishForm.controls.name.hasError('blank')) {
-      <mat-error>Name cannot be only spaces</mat-error>
-    }
-  </mat-form-field>
+    <div class="form-grid">
+      <mat-form-field appearance="outline">
+        <mat-label>Name</mat-label>
+        <input matInput formControlName="name" placeholder="e.g. Soup" />
+        @if (dishForm.controls.name.hasError('required')) {
+          <mat-error>Name is required</mat-error>
+        } @else if (dishForm.controls.name.hasError('minlength')) {
+          <mat-error>Name must be at least 2 characters</mat-error>
+        } @else if (dishForm.controls.name.hasError('maxlength')) {
+          <mat-error>Name must be 30 characters or fewer</mat-error>
+        } @else if (dishForm.controls.name.hasError('blank')) {
+          <mat-error>Name cannot be only spaces</mat-error>
+        }
+      </mat-form-field>
 
+      <mat-form-field appearance="outline">
+        <mat-label>Price (€)</mat-label>
+        <input matInput type="number" formControlName="price" placeholder="e.g. 8.50" />
+        @if (dishForm.controls.price.hasError('required')) {
+          <mat-error>Price is required</mat-error>
+        } @else if (dishForm.controls.price.hasError('min')) {
+          <mat-error>Price must be at least 0</mat-error>
+        }
+      </mat-form-field>
+    </div>
 
-  <!-- Price Field -->
-  <mat-form-field>
-    <mat-label>Price</mat-label>
-    <input matInput type="number" formControlName="price" placeholder="e.g. 8.50" />
-    @if (dishForm.controls.price.hasError('required')) { 
-      <mat-error>Price is required</mat-error>
-    } @else if (dishForm.controls.price.hasError('min')) {
-      <mat-error>Price must be at least 0</mat-error>
-    }
-  </mat-form-field>
-  
-  <div formGroupName="availability">
-    <mat-form-field>
-      <mat-label>Menu</mat-label>
-      <mat-select formControlName="menu">
+    <div formGroupName="availability" class="form-grid availability-row">
+      <mat-form-field appearance="outline">
+        <mat-label>Menu</mat-label>
+        <mat-select formControlName="menu">
           <mat-option value="breakfast">Breakfast</mat-option>
           <mat-option value="lunch">Lunch</mat-option>
           <mat-option value="dinner">Dinner</mat-option>
           <mat-option value="dessert">Dessert</mat-option>
-      </mat-select>
-    </mat-form-field>
-  
-    <!-- Special Field -->
-    <div>
-      <mat-label>Special</mat-label>
-      <mat-radio-group formControlName="special" aria-label="Select an option">
-          <mat-radio-button [value]="true">True</mat-radio-button>
-          <mat-radio-button [value]="false">False</mat-radio-button>
-      </mat-radio-group>
+        </mat-select>
+      </mat-form-field>
+
+      <div class="radio-box">
+        <span class="radio-label">Today's Special</span>
+        <mat-radio-group formControlName="special" aria-label="Select an option">
+          <mat-radio-button [value]="true">Yes</mat-radio-button>
+          <mat-radio-button [value]="false">No</mat-radio-button>
+        </mat-radio-group>
+      </div>
     </div>
-  </div>
-  <!-- Menu Field -->
+  </section>
 
-  <!-- Ingredients -->
-  <h3>Ingredients</h3>
-  
-  <div formArrayName="ingredients">
-  
-    @for (ingredient of ingredients.controls; track ingredient; let i = $index) {
-  
-      <div [formGroupName]="i" class="ingredient-row">
-  
-        <mat-form-field>
-          <mat-label>Ingredient</mat-label>
-          <input matInput formControlName="name" placeholder="e.g. Flour">
-          @if (ingredient.controls.name.hasError('required')) { 
-            <mat-error>Name is required</mat-error>
-          } @else if (ingredient.controls.name.hasError('minlength')) {
-            <mat-error>Name must be at least 2 characters</mat-error>
-          } @else if (ingredient.controls.name.hasError('blank')) {
-            <mat-error>Name cannot be only spaces</mat-error>
-          }
-        </mat-form-field>
-  
-        <mat-form-field>
-          <mat-label>Quantity</mat-label>
-          <input matInput formControlName="quantity" placeholder="e.g. 200g">
-          @if (ingredient.controls.quantity.hasError('required')) { 
-            <mat-error>Quantity is required</mat-error>
-          } @else if (ingredient.controls.quantity.hasError('minlength')) {
-            <mat-error>Quantity must be at least 2 characters</mat-error>
-          } @else if (ingredient.controls.quantity.hasError('blank')) {
-            <mat-error>Quantity cannot be only spaces</mat-error>
-          }
-        </mat-form-field>
-  
-        <button id="removeBtn" matButton="tonal" type="button" (click)="removeIngredient(i)">
-          Remove
-        </button>
-  
-      </div>
-    }
-  
-  </div>
-  
-  <button matButton="elevated" type="button" (click)="addIngredient()">
-    + Add Ingredient
-  </button>
+  <section class="form-section">
+    <div class="section-header">
+      <h3>Ingredients</h3>
+      <button matButton="elevated" type="button" (click)="addIngredient()">
+        + Add Ingredient
+      </button>
+    </div>
 
-  <!-- Allergens -->
-  <h3>Allergens</h3>
+    <div formArrayName="ingredients" class="stack-list">
+      @for (ingredient of ingredients.controls; track ingredient; let i = $index) {
+        <div [formGroupName]="i" class="ingredient-row">
+          <mat-form-field appearance="outline">
+            <mat-label>Ingredient</mat-label>
+            <input matInput formControlName="name" placeholder="e.g. Flour" />
+            @if (ingredient.controls.name.hasError('required')) {
+              <mat-error>Name is required</mat-error>
+            } @else if (ingredient.controls.name.hasError('minlength')) {
+              <mat-error>Name must be at least 2 characters</mat-error>
+            } @else if (ingredient.controls.name.hasError('blank')) {
+              <mat-error>Name cannot be only spaces</mat-error>
+            }
+          </mat-form-field>
 
-  <div formArrayName="allergens">
+          <mat-form-field appearance="outline">
+            <mat-label>Quantity</mat-label>
+            <input matInput formControlName="quantity" placeholder="e.g. 200g" />
+            @if (ingredient.controls.quantity.hasError('required')) {
+              <mat-error>Quantity is required</mat-error>
+            } @else if (ingredient.controls.quantity.hasError('minlength')) {
+              <mat-error>Quantity must be at least 2 characters</mat-error>
+            } @else if (ingredient.controls.quantity.hasError('blank')) {
+              <mat-error>Quantity cannot be only spaces</mat-error>
+            }
+          </mat-form-field>
 
-    @for (allergen of allergens.controls; track allergen; let i = $index) {
-      <h4>Allergen {{i+1}}</h4>
-      <div [formGroupName]="i" class="allergen-row">
-
-        <mat-form-field >
-          <mat-label>Allergen</mat-label>
-          <input matInput formControlName="name" placeholder="e.g. Gluten">
-          @if (allergen.controls.name.hasError('required')) { 
-            <mat-error>Allergen is required</mat-error>
-          } @else if (allergen.controls.name.hasError('minlength')) {
-            <mat-error>Allergen must be at least 2 characters</mat-error>
-          } @else if (allergen.controls.name.hasError('blank')) {
-            <mat-error>Allergen cannot be only spaces</mat-error>
-          }
-        </mat-form-field>
-
-        <div class="buttonGroup">
-          <button matButton="elevated" type="button" (click)="addAllergenIngredient(i)">
-            + Add Associated Ingredient
-          </button>
-          <button matButton="tonal" type="button" (click)="removeAllergen(i)">
-            Remove Allergen
+          <button class="remove-btn" matButton="tonal" type="button" (click)="removeIngredient(i)">
+            Remove
           </button>
         </div>
+      }
+    </div>
+  </section>
 
-        <!--ingredients for allergens-->
-        <div formArrayName="ingredients">
-          @for (ingredient of getAllergenIngredients(i).controls; track ingredient; let j = $index) {
-            <div class="allergen-ingredient">
-              <mat-form-field>
-                <mat-label>Associated Ingredient</mat-label>
-                <input matInput [formControlName]="j" placeholder="e.g. Wheat">
-                @if (ingredient.hasError('required')) { 
-                  <mat-error>Ingredient is required</mat-error>
-                } @else if (ingredient.hasError('minlength')) {
-                  <mat-error>Ingredient must be at least 2 characters</mat-error>
-                } @else if (ingredient.hasError('blank')) {
-                  <mat-error>Ingredient cannot be only spaces</mat-error>
-                }
-              </mat-form-field>
+  <section class="form-section">
+    <div class="section-header">
+      <h3>Allergens</h3>
+      <button matButton="elevated" type="button" (click)="addAllergen()">
+        + Add Allergen
+      </button>
+    </div>
 
-              <button id="removeBtn" matButton="tonal" type="button" (click)="removeAllergenIngredient(i, j)">
-                Remove
-              </button>
-            </div>
-          }
+    <div formArrayName="allergens" class="stack-list">
+      @for (allergen of allergens.controls; track allergen; let i = $index) {
+        <div [formGroupName]="i" class="allergen-card">
+          <div class="allergen-header">
+            <h4>Allergen {{ i + 1 }}</h4>
+            <button matButton="tonal" type="button" (click)="removeAllergen(i)">
+              Remove Allergen
+            </button>
+          </div>
+
+          <div class="allergen-top">
+            <mat-form-field appearance="outline">
+              <mat-label>Allergen</mat-label>
+              <input matInput formControlName="name" placeholder="e.g. Gluten" />
+              @if (allergen.controls.name.hasError('required')) {
+                <mat-error>Allergen is required</mat-error>
+              } @else if (allergen.controls.name.hasError('minlength')) {
+                <mat-error>Allergen must be at least 2 characters</mat-error>
+              } @else if (allergen.controls.name.hasError('blank')) {
+                <mat-error>Allergen cannot be only spaces</mat-error>
+              }
+            </mat-form-field>
+
+            <button matButton="elevated" type="button" (click)="addAllergenIngredient(i)">
+              + Associated Ingredient
+            </button>
+          </div>
+
+          <div formArrayName="ingredients" class="nested-ingredients">
+            @for (ingredient of getAllergenIngredients(i).controls; track ingredient; let j = $index) {
+              <div class="allergen-ingredient">
+                <mat-form-field appearance="outline">
+                  <mat-label>Associated Ingredient</mat-label>
+                  <input matInput [formControlName]="j" placeholder="e.g. Wheat" />
+                  @if (ingredient.hasError('required')) {
+                    <mat-error>Ingredient is required</mat-error>
+                  } @else if (ingredient.hasError('minlength')) {
+                    <mat-error>Ingredient must be at least 2 characters</mat-error>
+                  } @else if (ingredient.hasError('blank')) {
+                    <mat-error>Ingredient cannot be only spaces</mat-error>
+                  }
+                </mat-form-field>
+
+                <button class="remove-btn" matButton="tonal" type="button" (click)="removeAllergenIngredient(i, j)">
+                  Remove
+                </button>
+              </div>
+            }
+          </div>
         </div>
+      }
+    </div>
+  </section>
 
-      </div>
-    }
-  </div>
+  <!-- Form Footer -->
+  @if (saveError(); as message) {
+    <p class="error-banner" role="alert">{{ message }}</p>
+  }
 
-  <button matButton="elevated" type="button" (click)="addAllergen()">
-    + Add Allergen
-  </button>
-
-  <!--save for form-->
-  @if (saveError(); as message) { <p role="alert">{{ message }}</p> }
-  <div class="buttonGroup">
+  <div class="form-actions">
+    <a matButton="tonal" routerLink="/dishes">Cancel</a>
     <button matButton="elevated" type="submit" [disabled]="saving()">
       {{ saving() ? 'Saving...' : 'Save dish' }}
     </button>
-    <a matButton="tonal" routerLink="/dishes">Cancel</a>
   </div>
-
-
 </form>
