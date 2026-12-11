@@ -18,7 +18,7 @@ export const routes: Routes = [
   },
   {
     path: 'dishes/new',
-    component: DishForm
+    component: DishForm, canActivate: [authGuard]
   },
   {
     path: 'dishes/:id',
